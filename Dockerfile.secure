@@ -1,0 +1,23 @@
+# FIX: Use current LTS Node version
+FROM node:20-alpine
+
+# FIX: Create non-root user
+RUN addgroup -S appgroup && adduser -S appuser -G appgroup
+
+WORKDIR /app
+
+# FIX: Copy only package files first (layer caching + no secrets)
+COPY package*.json ./
+
+# FIX: Install production dependencies only
+RUN npm ci --only=production
+
+# FIX: Copy app code only - not .env or secrets
+COPY index.js ./
+
+# FIX: Switch to non-root user
+USER appuser
+
+EXPOSE 3000
+
+CMD ["node", "index.js"]

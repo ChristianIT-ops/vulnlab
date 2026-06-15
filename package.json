@@ -1,0 +1,23 @@
+{
+  "name": "vulnlab",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^0.21.1",
+    "dotenv": "^8.2.0",
+    "ejs": "^0.8.8",
+    "express": "^4.17.1",
+    "express-fileupload": "^0.0.5",
+    "helmet": "^3.21.3",
+    "jsonwebtoken": "^8.5.1",
+    "lodash": "^4.17.4",
+    "morgan": "^1.9.0"
+  }
+}
